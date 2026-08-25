@@ -407,16 +407,14 @@ def build_product(html):
         '<option disabled="" selected="" value="">اختر الولاية</option>',
         "product wilaya options")
 
-    # Commune: the owner supplied no commune dataset, so a <select> could only
-    # offer invented options. Swap to a free-text input carrying the SAME
-    # classes as the name/phone inputs already on this page.
-    html = re.sub(
-        r'<select class="w-full bg-transparent border-0 border-b border-outline focus:ring-0 focus:border-primary transition-colors py-2 px-0 font-body-md appearance-none" id="baladiya" name="baladiya">.*?</select>',
-        '<input class="w-full bg-transparent border-0 border-b border-outline focus:ring-0 '
-        'focus:border-primary transition-colors py-2 px-0 font-body-md '
-        'placeholder:text-outline-variant" id="baladiya" name="baladiya" '
-        'placeholder="اكتب البلدية" type="text">',
-        html, count=1, flags=re.S)
+    # Commune stays the <select> the design specifies. It is now populated
+    # from bp_communes (1,541 rows) rather than the three sample options.
+    html = rep(html,
+        '<option disabled="" selected="" value="">اختر البلدية</option>\n'
+        '<option value="algiers">الجزائر الوسطى</option>\n'
+        '<option value="hydra">حيدرة</option>',
+        '<option disabled="" selected="" value="">اختر البلدية</option>',
+        "product commune options")
 
     # delivery option rows: give the fee captions ids
     html = rep(html,
@@ -635,7 +633,7 @@ def main():
         "product.html":   ['id="bp-main-image"', 'id="bp-thumbs"', 'id="bp-colors"',
                            'id="bp-sizes"', 'id="bp-similar"', 'data-bp="card"',
                            'id="bp-home-row"', 'id="bp-desk-row"', 'id="bp-submit"',
-                           'id="bp-sum-total"', 'id="baladiya" name="baladiya" placeholder',
+                           'id="bp-sum-total"', '<select class="w-full bg-transparent border-0 border-b border-outline focus:ring-0 focus:border-primary transition-colors py-2 px-0 font-body-md appearance-none" id="baladiya" name="baladiya">',
                            'assets/product-page.js'],
         "login.html":     ['id="bp-email"', 'id="bp-password"', 'id="bp-login"',
                            'assets/auth.js', 'assets/login-page.js'],

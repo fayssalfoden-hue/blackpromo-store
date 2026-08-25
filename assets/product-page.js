@@ -168,9 +168,56 @@
       current = wilayas.filter(function (w) {
         return String(w.code) === sel.value;
       })[0] || null;
+      paintCommunes();
       paintDelivery();
       paintSummary();
     });
+  }
+
+  // The commune dropdown is the design's own <select>; its options come from
+  // bp_communes for the chosen wilaya. Until a wilaya is picked there is
+  // nothing honest to list, so it stays disabled and says why.
+  function paintCommunes() {
+    var sel = document.getElementById('baladiya');
+    if (!sel) return;
+    sel.innerHTML = '';
+    function placeholder(text) {
+      var o = document.createElement('option');
+      o.value = ''; o.disabled = true; o.selected = true; o.textContent = text;
+      sel.appendChild(o);
+    }
+    if (!current) {
+      placeholder('اختر الولاية أولاً');
+      sel.disabled = true;
+      return;
+    }
+    placeholder('جاري التحميل...');
+    sel.disabled = true;
+    BP.api('bp_communes?select=name_ar&wilaya_code=eq.' + current.code +
+           '&order=name_ar.asc')
+      .then(function (rows) {
+        sel.innerHTML = '';
+        if (!rows || !rows.length) {
+          // No commune list for this wilaya: say so rather than offer nothing.
+          placeholder('لا توجد بلديات مسجلة لهذه الولاية');
+          sel.disabled = true;
+          return;
+        }
+        placeholder('اختر البلدية');
+        rows.forEach(function (c) {
+          var o = document.createElement('option');
+          o.value = c.name_ar;
+          o.textContent = c.name_ar;
+          sel.appendChild(o);
+        });
+        sel.disabled = false;
+      })
+      .catch(function (e) {
+        console.error('[communes]', e);
+        sel.innerHTML = '';
+        placeholder('تعذر تحميل البلديات');
+        sel.disabled = true;
+      });
   }
 
   function deliveryRadios() {
@@ -256,6 +303,7 @@
     if (!first.trim()) return setStatus('الرجاء إدخال الاسم');
     if (!phone.trim()) return setStatus('الرجاء إدخال رقم الهاتف');
     if (!current) return setStatus('الرجاء اختيار الولاية');
+    if (!commune.trim()) return setStatus('الرجاء اختيار البلدية');
     if (!d.type || d.fee === null || d.fee === undefined) {
       return setStatus('الرجاء اختيار طريقة توصيل متوفرة لهذه الولاية');
     }
@@ -341,6 +389,7 @@
       paintColors();
       paintSizes();
       paintWilayas();
+      paintCommunes();
       paintDelivery();
       paintSummary();
       paintSimilar();
