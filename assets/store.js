@@ -32,12 +32,15 @@
       headers: headers(opts.headers),
       body: opts.body ? JSON.stringify(opts.body) : undefined
     }).then(function (r) {
-      if (!r.ok) {
-        return r.text().then(function (t) {
-          throw new Error('HTTP ' + r.status + ' ' + path + ' — ' + t);
-        });
-      }
-      return r.status === 204 ? null : r.json();
+      // Always read the body as text first. PostgREST returns an empty body
+      // on 204 AND on some 2xx writes (no Prefer: return=representation), so
+      // calling .json() unconditionally throws "Unexpected end of JSON input"
+      // on a request that actually succeeded.
+      return r.text().then(function (t) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + path + ' — ' + t);
+        if (!t) return null;
+        try { return JSON.parse(t); } catch (e) { return null; }
+      });
     });
   }
 
