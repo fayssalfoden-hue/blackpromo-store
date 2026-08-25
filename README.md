@@ -86,10 +86,18 @@ is visible immediately. They deliberately carry **no images**: the placeholder
 image URLs in the Stitch exports are temporary and would break silently later.
 Add real photos from the dashboard, then delete the demo rows.
 
+## Communes
+
+`bp_communes` holds 1,541 communes across all 58 wilayas (Arabic + Latin names),
+so the order page's commune field is the `<select>` the design specifies and
+cascades from the chosen wilaya. Deliberately the 58-wilaya division rather than
+the newer 69-wilaya one, because the owner's delivery price table is keyed on the
+58-wilaya codes and that table is the authority. Validated before loading: all 58
+codes present, no missing names, no duplicate name inside a wilaya, and each
+wilaya's declared commune count equal to its actual row count.
+
 ## Known gaps
 
-- **Commune list.** No commune dataset was supplied, so the commune field is a
-  free-text input rather than a dropdown of invented options.
 - **Order statuses.** `new` / `confirmed` / `shipped` only, matching the watch
   store. There is no state for a refused or returned COD parcel.
 - **Two design systems.** The homepage and category pages use the dark "Electric
