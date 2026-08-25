@@ -189,9 +189,15 @@
       if (!available) input.checked = false;
     }
     if (note) {
-      note.textContent = available
-        ? baseText + ' (' + BP.fmtNum(fee) + ' د.ج)'
-        : baseText + ' — ' + UNAVAILABLE;
+      if (available) {
+        note.textContent = baseText + ' (' + BP.fmtNum(fee) + ' د.ج)';
+      } else if (!current) {
+        // No wilaya chosen yet — the price is simply not known yet, which is
+        // a different statement from "this option does not exist here".
+        note.textContent = baseText + ' — اختر الولاية لعرض السعر';
+      } else {
+        note.textContent = baseText + ' — ' + UNAVAILABLE;
+      }
     }
     if (label) {
       label.classList.toggle('opacity-50', !available);
