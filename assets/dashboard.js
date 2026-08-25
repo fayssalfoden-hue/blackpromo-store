@@ -133,10 +133,12 @@
 
       var price = tr.querySelector('[data-bp="price"]');
       if (price) {
+        // keep "3,400 دج" from breaking across lines
+        price.className = (price.className || '') + ' whitespace-nowrap';
         price.innerHTML = '';
         if (BP.hasDiscount(p)) {
           price.appendChild(h('span', 'font-bold', fmt(p.sale_price)));
-          price.appendChild(h('span', 'text-outline line-through mr-2 text-[13px]', fmt(p.price)));
+          price.appendChild(h('span', 'text-outline line-through mr-2 text-[13px] whitespace-nowrap', fmt(p.price)));
           price.appendChild(h('span',
             'mr-2 px-2 py-1 bg-[#D4AF37] text-[#081217] font-label-caps text-[10px] rounded',
             '-' + p.discount_pct + '%'));
