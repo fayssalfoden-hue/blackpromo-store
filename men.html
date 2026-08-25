@@ -1,0 +1,535 @@
+<!DOCTYPE html><html dir="rtl" lang="ar" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>أزياء رجالية - كاجوال وسبورت | بلاك برومو</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline-variant": "#c5c6cd",
+                "on-surface": "#ffffff",
+                "inverse-on-surface": "#f2f0f2",
+                "surface-container-highest": "#1a1a1a",
+                "on-primary-container": "#76849f",
+                "surface-variant": "#e4e2e4",
+                "on-primary-fixed-variant": "#39475f",
+                "secondary-container": "#fecbcb",
+                "surface-bright": "#fbf9fb",
+                "on-surface-variant": "#a3a3a3",
+                "surface-container-low": "#111111",
+                "on-primary": "#ffffff",
+                "on-background": "#ffffff",
+                "secondary-fixed": "#ffdad9",
+                "surface-container-lowest": "#000000",
+                "tertiary-fixed-dim": "#a3cddb",
+                "tertiary-container": "#001f27",
+                "outline": "#75777e",
+                "on-tertiary-container": "#608a97",
+                "tertiary": "#000000",
+                "inverse-surface": "#303032",
+                "on-secondary-fixed-variant": "#613d3e",
+                "secondary": "#7b5455",
+                "surface-dim": "#dbd9db",
+                "error-container": "#ffdad6",
+                "primary": "#000000",
+                "on-secondary-fixed": "#2f1314",
+                "on-tertiary-fixed": "#001f27",
+                "primary-fixed-dim": "#b9c7e4",
+                "primary-fixed": "#d6e3ff",
+                "primary-container": "#0d1c32",
+                "surface-container": "#141414",
+                "on-error": "#ffffff",
+                "error": "#ba1a1a",
+                "on-primary-fixed": "#0d1c32",
+                "surface": "#0a0a0a",
+                "surface-container-high": "#222222",
+                "tertiary-fixed": "#beeaf8",
+                "surface-tint": "#515f78",
+                "secondary-fixed-dim": "#ecbaba",
+                "inverse-primary": "#b9c7e4",
+                "on-tertiary-fixed-variant": "#214c58",
+                "on-secondary-container": "#7a5354",
+                "background": "#0a0a0a",
+                "on-secondary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "on-error-container": "#93000a"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "margin-mobile": "16px",
+                "gutter": "24px",
+                "container-max": "1440px",
+                "base": "8px",
+                "section-gap": "120px",
+                "margin-desktop": "64px"
+        },
+        "fontFamily": {
+                "headline-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-lg": [
+                        "Be Vietnam Pro"
+                ],
+                "label-caps": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Be Vietnam Pro"
+                ],
+                "display-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "display-lg-mobile": [
+                        "Plus Jakarta Sans"
+                ]
+        },
+        "fontSize": {
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-caps": [
+                        "12px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.1em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "display-lg-mobile": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .geometric-bg {
+            background-color: #0a0a0a;
+            background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+            opacity: 0.1;
+        }
+        
+        .carousel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* Internet Explorer 10+ */
+        }
+        .carousel-container::-webkit-scrollbar { 
+            display: none;  /* Safari and Chrome */
+        }
+        
+        .carousel-item {
+            flex: 0 0 85%; /* Mobile peek */
+            scroll-snap-align: start;
+        }
+        
+        @media (min-width: 768px) {
+            .carousel-item {
+                flex: 0 0 calc((100% - (4 * 24px)) / 4.5); /* Desktop peek (4 full items + peek) */
+            }
+        }
+
+        /* Nav Transition */
+        #main-nav {
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        #main-nav.scrolled {
+            background-color: #0a0a0a;
+            box-shadow: 0px 4px 20px rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body data-bp-page="men" class="bg-[#0A0A0A] text-[#FFFFFF] font-body-md relative overflow-x-hidden">
+<!-- Geometric Background Layer -->
+<div class="fixed inset-0 pointer-events-none geometric-bg z-[-1]"></div>
+<!-- TopAppBar -->
+<header class="bg-[#0A0A0A]/90 backdrop-blur-sm border-b border-outline-variant/20 shadow-sm docked full-width top-0 sticky z-50" id="main-nav">
+<div class="flex flex-row-reverse justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-4">
+<!-- Logo -->
+<div class="shrink-0 flex items-center">
+<img alt="Black Promo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2l2BffQeqeIS3N2P45pW899RMUi2m9JySvsPN775AeFTZl6a97NfzcQMSqkMzxFtU62kiNTWbBRNFrrFSp7yne06DaB2u5N8otPppk-GwmS1RgAPAYD22IkYA6FUYhh8MDNecK1Ggoh2y3z6Hy_3uv77OKcmp2BRgCvplfLaAjbFqZFtirMKiC3Ev6uuERrIgoRuKtitUSvwG7nQINm2Ea8mSMsOgymasKjfQW4arz7E1LTh0zBZ9D1RRygyX1lVbdw">
+</div>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex gap-gutter items-center rtl">
+<a class="text-[#FFFFFF]/80 font-medium font-label-caps text-label-caps hover:text-[#E10600] transition-colors duration-200 scale-95 duration-150 ease-in-out" href="#">الرئيسية</a>
+<a class="text-[#FFFFFF] font-bold border-b-2 border-[#FFFFFF] pb-1 font-label-caps text-label-caps hover:text-[#E10600] transition-colors duration-200 scale-95 duration-150 ease-in-out" href="#">الأصناف</a>
+<a class="text-[#FFFFFF]/80 font-medium font-label-caps text-label-caps hover:text-[#E10600] transition-colors duration-200 scale-95 duration-150 ease-in-out" href="#">تواصل معنا</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4 text-[#FFFFFF]">
+<!-- Search (Placeholder for structure) -->
+<button class="hover:text-[#E10600] transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">search</span>
+</button>
+<button class="hover:text-[#E10600] transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="login" style="font-variation-settings: &quot;FILL&quot; 0;">login</span>
+</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Banner Section -->
+<section class="w-full relative min-h-[614px] flex items-center justify-center bg-surface-container-highest overflow-hidden">
+<!-- Full width image -->
+<img alt="High-end editorial fashion banner for a luxury men's clothing brand" class="absolute inset-0 w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG3R5xkBk3l3Mt0Qs2OU0cbMFir9L1S_P0pwjc7m7lzWGbrqxmFPPBm8GMf4R_qVDgEZbgXE0VJu2XJwCCCXn1dHpmq1-sDYmPO7kEcodZ4EwcR-2Vy6_gZrWGIfCPjysuTH5xN-W12iwjuMHikjgWFw2VbQRWKVreXmOj3yD0sy55PdFXwC9Af75gVd-wUOx1J2Ee5FWCVM-aNIZrRGuzFddqKO3Fhv1S9o4bdQuheaQ7Ynuy0Tb9">
+<!-- Gradient Overlay for readability -->
+<div class="absolute inset-0 bg-black/30 md:bg-gradient-to-l md:from-black/60 md:to-transparent"></div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop w-full max-w-container-max flex flex-col mt-auto mb-16 md:mb-0 md:my-auto md:items-start md:text-left">
+<span class="font-label-caps text-label-caps text-white mb-4 inline-block bg-black/50 px-3 py-1 rounded backdrop-blur-sm border border-white/20">مجموعة الخريف</span>
+<h1 class="font-display-lg text-display-lg-mobile text-white mb-4 max-w-2xl text-shadow-sm text-6xl">أزياء رجالية تعكس هويتك</h1>
+<p class="font-body-lg text-body-lg text-white/90 max-w-xl mb-8">اكتشف أحدث صيحات الموضة الكاجوال والرياضية المصممة للرجل العصري. جودة استثنائية وتصاميم تواكب أسلوب حياتك.</p>
+<a class="inline-flex items-center justify-center bg-[#E10600] text-white font-label-caps text-label-caps px-8 py-4 rounded-sm hover:bg-red-700 transition-colors duration-300 border border-transparent" href="#casual">
+                    تسوق الآن
+                </a>
+</div>
+</section>
+<!-- Category: Casual -->
+<section data-bp="band-slot" data-bp-template="1" class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-12 border-b border-outline-variant/20 pb-4">
+<div>
+<h2 data-bp="band-title" class="font-headline-md text-headline-md text-white">ملابس رياضية&nbsp;</h2>
+<p class="font-body-md text-body-md text-white/70 mt-2">ملابس رياضية عالية الأداء</p>
+</div>
+<div class="hidden md:flex gap-2">
+<button class="w-10 h-10 rounded-full border border-outline-variant/50 flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">arrow_forward</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant/50 flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">arrow_back</span>
+</button>
+</div>
+</div>
+<div data-bp="band-track" class="carousel-container gap-gutter pb-8 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Sport Product 1 -->
+<div data-bp="card" class="carousel-item group flex flex-col">
+<a data-bp="link" href="#" class="block">
+<div class="relative bg-[#111111] overflow-hidden rounded-sm mb-4 aspect-[3/4]">
+<span data-bp="badge" class="hidden absolute top-4 right-4 z-10 px-2 py-1 bg-[#D4AF37] text-[#081217] font-label-caps text-[10px] rounded"></span><img data-bp="img" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEPu6DcapT5gasg6OGiC7PD_ZZB1-3XaTshY91Nnp3gaILsPR26OrHVCp1gatu5oFC5l7KTa8C1NKLh1G60tMMCVp01aRqEgWP4XKFyAOSMvMfl2wqROpPnxXF7Xl3WT65RfP7neEIyHWt32GtPA8pt5xlDQl6AYFcGFfEFTaD25hTstro5mSi9F9V515w5Aw1V08q7s2z5X_7Nr-GCayRACvu70ztBVGTBf6y4im8oAL136JYvZQPtQX8_gA0-uZ3OzbP9v5QM9019g">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 data-bp="name" class="font-label-caps text-label-caps text-white mb-1">تيشيرت جري دراي-فت</h3>
+<p class="font-body-md text-body-md text-white/70 flex items-center gap-2"><span data-bp="price">180 دج</span><span data-bp="old" class="hidden text-outline line-through font-normal"></span></p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+</button>
+</div>
+</a>
+</div>
+<!-- Sport Product 2 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative bg-[#111111] overflow-hidden rounded-sm mb-4 aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCHVHSERWqjm5gR_9VkY9o3Wddt0O0NqcZYNlJqu_CwYYsoCN7_xWhOScqKXp7PMwd_Y277ejaIvSyw4V2wyd9EpbCFPBUdweVaRUgPNbpATS8Bkkqf4G9LOcWdMkPfwXAOJRKF73mZnzMthEbviv_AVmtRn1sKJxQ7l2WHZJBfwZIwP3UeY8P4BM0XVu7ya8Adij5NHttfClBvF0OkvG9dVzyz3W8ChsgGvx4Qi_-m5nqVbwFlDOFxj-ZNwqy0pxW-viWH7_XRvAqWg">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">شورت تدريب خفيف الوزن</h3>
+<p class="font-body-md text-body-md text-white/70">150 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+</button>
+</div>
+</div>
+<!-- Sport Product 3 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative bg-[#111111] overflow-hidden rounded-sm mb-4 aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdTDrZgY7oVaJnqBRTyZznfQMipgh1cdzwkZorRen0VuCCLycRf5MFvFnKQPyn64MpHU0LhwT6DJ7uPNGajcbTkn91sBsiv657EepMaiwbzhbsPgo3jctC7Y94dLCd7sjcKhupdy88QTNI5xR30iFT4NDTB_IKMJ4lERxebWmbups5hy_5c7EYym7mb-70baRSFu7qGLVyPUI7aJOJGKHK54eyrTmWB6BaYYrcTbSpZ-L5pdaGUkEdeILaBN6xi2xnOyVaPVHyQlA3uA">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">جاكيت تدريب بسحاب</h3>
+<p class="font-body-md text-body-md text-white/70">320 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+</button>
+</div>
+</div>
+<!-- Sport Product 4 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative bg-[#111111] overflow-hidden rounded-sm mb-4 aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-ae1UJjg7FYIdf7oTjEED4oDRMOKjjWX8DaqZFMA5qkNmsZn6m1WTmwFPddYM-H0xJJqq3YZqN1PJyrB3ZwGGqD0VAxW2g5uR5W7260inEPkFWoM4bHVXrrJMJMxgmcO3W-8rnzrrYjW446_ZFHcHUgaZOby2kM4wcHuswizYIzJpCjzcDN9lIJ-MoJ8y1mgnVgxIitUosct2f256DJf_omnHU9aQ-Q6d6UqQXEruzUdxB_GPGtT4sHCfG_CCAwGgz-jftIiKvehMwA">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">حذاء تدريب متقدم</h3>
+<p class="font-body-md text-body-md text-white/70">550 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+</button>
+</div>
+</div>
+<!-- Sport Product 5 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative bg-[#111111] overflow-hidden rounded-sm mb-4 aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjmufIFA8gjwxG5ZA4a3Md6MlCpnCI_hRCcBdtQW-ln3nvl5rZE_wtwln_VaXKVxJTqe3fzNNW0O7QSkucOkp_G2gsktjISdkBCzdBvQ0gqNQY6_Un_Us0Zpd9qQsl4xWZXSlSIRo1VaMDVbcY_TrvCJ14sc_b6-4z6uyH5YO2loL-v34ADXtWYr-Qe2qIUYIE_s1dqSAH6M2DZpcEI1V2yMqw7tAEN5J-6e8nVAAgQeqJ4UwThA4-a4F4rzbdni1JFEZQ2TJ8wbiNbQ">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">بنطال ضاغط (كمبرشن)</h3>
+<p class="font-body-md text-body-md text-white/70">190 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Sport Product 6 (Will be partially cut off) -->
+<div class="carousel-item group flex flex-col">
+<div class="relative bg-[#111111] overflow-hidden rounded-sm mb-4 aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2QcAnPKPwRUOu8Wu_7paagfrIqsaokQEIUF6jW2zlKpY3q21uZ1ylryfuFXswVxgnPWY9cieAAp1PLauD5_Nip6eP4Lquw5RvSj2kqsUur88zHpwzDzcegIrOnKdz9balpB0aSFwtykrF-QoBUHXg-3sMECv5AAOjxG9OjIR1HKODVGwwi-M-kRVIt1EMUN6Xxr-5LyRRMbah8MT-K6rEZ3PLEATv2d0Lo5I_84FYuhD0kB6P-I7e">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">حقيبة رياضية مقاومة للماء</h3>
+<p class="font-body-md text-body-md text-white/70">220 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</section><section data-bp="band-slot" class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant/10" id="casual">
+<div class="flex justify-between items-end mb-12 border-b border-outline-variant/20 pb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-white">ملابس كاجوال</h2>
+<p class="font-body-md text-body-md text-white/70 mt-2">إطلالات يومية مريحة وأنيقة</p>
+</div>
+<!-- Navigation Arrows (Custom logic needed for actual sliding, just visual here) -->
+<div class="hidden md:flex gap-2">
+<button class="w-10 h-10 rounded-full border border-outline-variant/50 flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">arrow_forward</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant/50 flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">arrow_back</span>
+</button>
+</div>
+</div>
+<div data-bp="band-track" class="carousel-container gap-gutter pb-8 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Product Card 1 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative aspect-[3/4] bg-[#111111] overflow-hidden rounded-sm mb-4">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo7Di5lP1JQue9MzTB3B9huHU3P_tDtViphfD-Kvo9B2sc0KyRwJV4liTEdhWmL_wCDjWDCB3pE9fXh6Qh83xryKpQ54n6V9HAzEIUQooeW6OyvvilbXSeUKNwhyyjKTSk5KL2m29pyvnuFZue9F9M3KTxtTEFfmLjs87-18ygSpdIFxeJtgD4oYCWeDfvv4MuyUTcqH2R3Fe56bMwvBK-iXnJ8v-9eX3_l-fa6B9oN6FuDuL-56CpiekYavwlBTpGGI-pgI7UVw3E-A">
+<div class="absolute top-3 right-3 bg-black/90 px-2 py-1 text-xs font-label-caps text-white border border-white/20">جديد</div>
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">قميص كتان بيج</h3>
+<p class="font-body-md text-body-md text-white/70">250 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative aspect-[3/4] bg-[#111111] overflow-hidden rounded-sm mb-4">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIaU_H7TqAmBF9TlrmZ0Mr_vpbVxROg8Uglut4K3pal0LWYjd59_QA5Tel6LriQLjYhQN_aF_k-k9TRllF8zDxtOaJ8sc61rGegc8zZR9Qk1HJO_NE__VkMNVIav0iV-eyrL3UtLOWwt-w7oChSqyRwJMQeBYIdHVMA52mXR_sncDL4qh2znmUvye4poiFusMS3zy0S5krlW433jeTfXpGXSyvY8BSRssvV59jdxt1CHjYTWs7Mbzl0sEmokpsZphCLDJMRoIEdYRwIw">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">بنطال تشينو كحلي</h3>
+<p class="font-body-md text-body-md text-white/70">320 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative aspect-[3/4] bg-[#111111] overflow-hidden rounded-sm mb-4">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ4Am_H5pv_Zs4bB5r66gTXruFF-JpLQP5Ogj3RrYzkcOMd2Gdxy0asMwUtwVqvE-oD0ggwUec0Y3SHkLBBptwYYIuzdQF2Vw20SYPsPo16bh28xUN7adIucfv_9xxCR0dI6X7p7k4cA9ShYYnyae-kFd_h9r5BxVPsjUEdluidWpIIrcRJgvX6i0oC4SOj_lPyHANI7z-Q8Am2QZqGIwVKuOnblkms_ZHqZPZ-xcEm5eIXL5pYcmhE2-zududFqWlF80epY8PTjuKKw">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">تيشيرت قطن أساسي</h3>
+<p class="font-body-md text-body-md text-white/70">120 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative aspect-[3/4] bg-[#111111] overflow-hidden rounded-sm mb-4">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDivo5iXOvID4wLqG6euYYUSqaJ4rRQ_78Ny9T36dfsraGGVvrkiZDivQOiQuDXkhpToOtThjl-r0kgGhRLTZVapOjTyYhykFr5QfO5dY7GKjRd25c4erHC3JeqzCrPnKKZc97eJsthyDppQWj0EP--yaKYfwKoosa7qLW3Fy4L953sZl2YHNewrHrWsBK0z43lVWnv9Fd4azDg9O-6mKYWDwQVCh6wSutAauELeIt72M8qNhwP6dQi-qglU3PW-bDfLDxGJTgnYCrIuw">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">جاكيت جينز أزرق فاتح</h3>
+<p class="font-body-md text-body-md text-white/70">450 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+</button>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="carousel-item group flex flex-col">
+<div class="relative aspect-[3/4] bg-[#111111] overflow-hidden rounded-sm mb-4">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6yIV3Mq_2aBxY6j4-KR5s92bhWvlQT83TosWBbipqcni9p3DkLASNYfx4RTtP6sGNP-yGUwAl53gqwCrV0642nWQ8InOb3HOmrSQIPot6oO3MwKQIZgMLcf5YuUkgwK1Pl6z-KrmDslBZBtcSIouij5VZd1pLUL870is-Fd6YnF5memFHMzHxi3KYajepFqf8fxtbVQ8DcfUcuKUhBdscolmP-K1LiQZMlzzqgDGBbv_ycN8yHw4gJPuk3CpRYdB5oCHKdz1E-_DPEg">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">حذاء سنيكرز أبيض كلاسيك</h3>
+<p class="font-body-md text-body-md text-white/70">380 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">favorite</span>
+</button>
+</div>
+</div>
+<!-- Product Card 6 (Will be partially cut off by CSS) -->
+<div class="carousel-item group flex flex-col">
+<div class="relative aspect-[3/4] bg-[#111111] overflow-hidden rounded-sm mb-4">
+<img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7qCQ2v_SOM9BBOAmO03mpOZklHBNhA-Di1fwYPzQGxsIFdPGgXT-rTpNJ7m1E0gQTvKlltsggt55oUbupzhGHcZoHeWjUcGu7-W7Zz9a13QQ8MNcO2bH_97w7Qnibe3juZh4i6279jxAiVLw1NBFPfvPM2tgb_ua5ZKoWrdrVXxw5XsbxYiXThnQNkAHjEZ_DLb9yZKLgklrLIJCQJEZ-E2q7po2hv2gBBFskE1WaBxYbvm30r9lK">
+</div>
+<div class="flex justify-between items-start gap-4">
+<div>
+<h3 class="font-label-caps text-label-caps text-white mb-1">قميص علوي رمادي</h3>
+<p class="font-body-md text-body-md text-white/70">290 دج</p>
+</div>
+<button class="text-white/50 hover:text-[#E10600] transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Interstitial Banner (Bento Grid Style) -->
+<section class="py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+</section>
+<!-- Category: Sport -->
+</main>
+<!-- Footer -->
+<section class="py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant/10">
+  <div class="flex justify-between items-end mb-8 border-b border-outline-variant/20 pb-4">
+    <div class="w-full text-right">
+      <h2 class="font-headline-md text-headline-md text-white">آراء عملائنا</h2>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj-TUnIvh3Jk8bR6HGLx1BBhRT_5XbtmwMGtF_Gi72Xv87df-RNztOEcUeQ2nWYL2njW24sK4u6d6UzZjU4F56Y5aiLwjgAqIBjwRTJC-OddKFyEtPikBsqBQtGCK_AfDUKw-bugURDF0iG1FWYbIIOfu52LtLjDUf-9uqgN7zjOaPLdAK_yZREA5uY_yduyCcjZrbEnvuK9xN8VuYn9aC09CbOyeWC2UnU_ftgXMh0AEG8P3pDawZdPJgiVHrKnRDtA" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdhEHkrg0jjLV_qsP6bopoPV1IRDySQls7HQ3mvtC85aGmltxeThbB1_PqeHurmxmbfpQ4kc9OMV66WV22Lyq99kNLMBQIhZ--LChwCVxG1UqnxMtdzMgiC3VxfN77hBx_IxfsGQTjm06udwiupOdgXusK3E5woinLkC2lOitK8fustrIjZeCei4WVutcoXDZTQwZZB60dDnP6tZ5HE8qEFWrIqKNkUCBW9DGod3P50eIFs0M2G_Gbs0kivvzZNo-p4w" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIe1LIL9E-aRO72qnU6PWN6glpIOIdwADm78YIvn5KX5PxVsCgUi_-MK1xZElrtR6s5twwSDmNPl75_yTQaaXbbNUoLY6YI8nLm5HXtmiupYDyTezpDHmK3Tpks__vw2W0wSVnektQEU5GmPgi5mfFQ534J4QQ-Hpudcwd02a0x8ld-5lnqLk3Uh9g52Sg_LNEFX85PrkTjHPo42mdD2PAxP0xk_mdiqQIBh7N-NbyO9FLTgQYBOJFnwLDIthZY0Be8g" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7nr5jd712oi6McH83BszHM4GLFQZR7kiGKUd_sKzeiXsoLt_UgRj0C5d59S5mzYdwL7nl1vXgxf3yzUYebvWclUauv2BiXSgkbZx4VeSd0hSohmaJuqXu-gOn2a-bqnYul1A3NwGARkdJY2Y-W3S3Q7ESMOmqwMO1tdXXc7t2hrbGm-CH8UyZECcq45JYwIjTCjemWo6A-A8-X7iGRykSZYp3BQpezr9zjxtGYAT-DkJhztLG1iwUeVCL4OvBc2d2Pg" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1LSAHwnCfuK7n5UdWK7uWSlXVM2jLTmyoidmy9DTCRiINpz0H8XS1on9ZCFrdlFd3jcx8K6K6E5qMjEgltcHLjumK1_J-iTEIEsOZ3HVs39nLZt_FOJs3l9CyrblkksmKbb4UaKZD_6BkRY8_XKT-cDwk76yJNqS6QrTouzsWEleGUe9sIDbZgiJYXta6MEqYqqQVO1Fsfn61QyqBNti_I_SqAPMwQioHJkH9StNEJR7qCddIXwvwoup7ehEBR_lUyg" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVxM6HJi0uXQRou-nWHYL32mL4Yw4BBMzLMTDKrqiCM1W1kYjiOYxua7n3lxJUr9OC1XLxe_XpZmby4uJ0-tveflUDdE4p5BVDJpgCTMENtaqk7-IGPvOpZcSwajIxWvyvkvThtCL77vA9nxd17Bk8SiJTRwvYVmo2hiiZ6wZIAKhJH33C4rPdSDj4JStf4jO_FR_7fYFx0FeBFaJn44p9e8Cr0unHQfW7U5Gh9Bl4iEjixOJbvUcgXO9JJBWN7Kb9UQ" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjyWzZvybs9GImoXKHpUKgukpTf3GeTf28JW0PofqiCzZvyz5M4YzwiMmfeh6ai29FWKzZfsUWL_sMjwUhb-V4r2PZlHNKfPrYYIg4jYpwGLtpVbyrPksrncEiZwgMsVGcPA6gXQdIc2Aw0Sqb6cYinrbZQwbL34IEk0fZdrJaPtMPWQ74krlX5Jq-9s6vNO8T-hQNAXbf-rYLGwmFQcokRDUma82j2sfQjdE_-ad0qsjBzZDYjl4fRsjuOu-CHvvcAg" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3WgyRrm0X9WZHH7Ylkdrqe5he8mXZ1pRJb4yxM6RpWNJROWscrq1YHar3-0uZ1wcKdc7YdnkvHM6DH1id4SB6yWNPjyMmXsxkWQj2vGz-WP-XsxFGppWTGr8O2pZGITOTtusfoXQU_9rn-wiDuV65h_ih0GVuHpq-rixF23UkQhbwNA9zTcK_zEtZUcl-muwMoGeb325BqFMEeLSxkmIU_i7MdZhYPVWyXlE7u2cjx95SkpA0ztyunWuG6EPgUm1EgQ" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA31Tf2kXV0YMjMYsLCnl7X9EHLpnZArvXiwFMxqrsK3ZDxxsg9U6SUb8I0skOCnpoznTvaDDmwVPSjZFLZhQvXleNNrMZ78xiTDLzp58KWwO0gy75SOIJytBAdVO77xg4YB7dLptI96XeRGONdAR4Vz4ggjTGhOva3cUtxIR2HbnM_mf5IWCBRpah3zxIR4rAFRm_SGplWQZl6QVHn6K5rB561LFWaZM6mtCkgxZmhro12sZ9Gd3j2Y87ETpzvj1gGsA" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnu9hczYAUd4k9VIsaesaH7X2LP8W9IZIoOYEFcxbdmtFC-jZQQb_b8QEx50W84Mx6oVrByczXkrC0kewyLp-8jKSrhq47hGhpGuvym113qO_omufFF-4m4JTf0hUl-6WDwFHUpHHFm7o-rUnSX1jZ2d1YnyMQk63UU3zqGgkXywX4OusSlwhdSEl65riB22ABGRnaFH1fUmqeleGpdf2kliTCkYKW-vf-eRkQlxZaXIX9Xq_yDfmym5oAUvvVD8oZHw" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl9XP1AEsj4XTd6zcdUZq1Lau80oEBYbhK7d9zRis_Y2OQO2dJqMdEW3XOaddQHtuds_aJ8yAi4YujXs3O0P3zZDX9_qodCXfMWY1QYVVdkdzbQUscY_3-UItA-NKF_Sb1A-CjR03rv5lQtd4Hhi6DUFKcPn2l7vtlXtyh9W9ls35BgUJ_Bq0zBaJWpchQLlkx9K4SYnc-1IC8YqRz5QEBKzaqaCglLos3mbX1ezLVR-WnM45jiN04p5ssQLHQwx2Mqw" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXF5CwE0PmVw0I_oPKgBnYJB8QEDGiMrIWzRT0Dlh4il_Ql02x7obJIqAQsjQfeXzHkHoInpZHFx1YvNwvoAqjIKKsxjuovyIye9Q08wj-cX1H6QwxbZWHNtXzLiLdom1rxX6WAXjJQalvidOoeUPjxEHz22pbNBgGb6xlZkXVaS-3mJg1uwqIE_jYdn8AaCc2v_q5voYpJ-rZkMMOpO0KGC9QKU2SK0Y1RYJfK27deUSLavIGf3LK4B6v-Je3qmvPxw" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7qXYNFxgWQzmIgcjp8_W49ecLVb1wOMGwyKi61krNzdiz_Kdpg93vxAXiD0ifjcDcOuB2f-k1wSR1IBhtI4YYZZQs1g6UlvoOsdGAf5wNo-OJflUg9fv2X4W8y6LMPAu9utZNQblVOYUfbgsAgDIDI3-13TAYcNabbtPfSNdyh_KTy1cc963i9AkfkJNzyoB9ycmNBQOAgv63MQQc9L2WqNRZEUcpoPGL9F4HyuxDRZxzfo6FqmvdbVIEaZqw9vgCpw" alt="Customer Review" class="w-full h-auto object-cover"></div>
+  <div class="overflow-hidden rounded-lg border border-outline-variant/10 bg-[#111111]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn0LGOqUQiFabljQTtVi97f7EiU5u_OqtG8jYrGKJq57JeLdK9ZOiHm0f4ftS7L3DpBY_VMweSgsa4dMqaXjFpXQlIl7QLWHKp-EBEnKoUcFKsTCcEz1-qVKpm1aCfeZaGkkhkftL3ZMp2w8Rud1cvakpPZNi1zayXsD6wUM771liZiP8Mjy5QX1VaaPjH7GluCsGowwRjWX4Y-JEw-xcH4vUgbhEFcxVl4FEZhmNLcG2Ex9N6a8A_2yYMhw2AzbJ1NA" alt="Customer Review" class="w-full h-auto object-cover"></div>
+</div>
+</section><section class="bg-surface-container border-t border-outline-variant/10 py-12 px-margin-mobile md:px-margin-desktop">
+  <div class="max-w-container-max mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div class="flex flex-col items-center text-center gap-3">
+      <span class="material-symbols-outlined text-primary-fixed-dim text-4xl">local_shipping</span>
+      <div class="flex flex-col">
+        <span class="font-headline-md text-white text-body-lg">شحن سريع</span>
+        <span class="text-white/50 text-xs">توصيل لجميع الولايات</span>
+      </div>
+    </div>
+    <div class="flex flex-col items-center text-center gap-3">
+      <span class="material-symbols-outlined text-primary-fixed-dim text-4xl">payments</span>
+      <div class="flex flex-col">
+        <span class="font-headline-md text-white text-body-lg">دفع عند الاستلام</span>
+        <span class="text-white/50 text-xs">ادفع عند استلام طلبك</span>
+      </div>
+    </div>
+    <div class="flex flex-col items-center text-center gap-3">
+      <span class="material-symbols-outlined text-primary-fixed-dim text-4xl">assignment_return</span>
+      <div class="flex flex-col">
+        <span class="font-headline-md text-white text-body-lg">إرجاع سهل</span>
+        <span class="text-white/50 text-xs">سياسة استبدال مرنة</span>
+      </div>
+    </div>
+    <div class="flex flex-col items-center text-center gap-3">
+      <span class="material-symbols-outlined text-primary-fixed-dim text-4xl">support_agent</span>
+      <div class="flex flex-col">
+        <span class="font-headline-md text-white text-body-lg">خدمة العملاء</span>
+        <span class="text-white/50 text-xs">متواجدون لخدمتكم</span>
+      </div>
+    </div>
+  </div>
+</section><footer class="bg-[#111111] border-t border-outline-variant/10 full-width bottom-0 flat no shadows flex flex-col items-center justify-center w-full py-section-gap px-margin-desktop text-center rtl">
+<div class="mb-8 flex justify-center">
+<img alt="Black Promo" class="h-16 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBNF9Ew8GsNVuY6BDqNU9njR-jJd1FTqRy1XO03xxbp466INjM0JJxS5bA0gV5nebHjZUKwp_KduPmfwtDbTCKb577G7hM63TI-GtlTJHFcSuPVIQQK06Pyqgbsr9_iGBrQWICcLv1ozLWsFgHgkgRwO1iTuUGdVgQVITX3NBNtsUIw6HPQw3vwjEWuwfcQ_37kYcu7W6O93Z8H6k7CUrUPD-QH9ufxql8nHJn9Dn912sx4V1qOaCUjg_a8hPCv4mFpQ">
+</div>
+<nav class="flex flex-wrap justify-center gap-6 mb-8">
+<a class="text-white/70 font-label-caps text-label-caps hover:text-white transition-colors" href="#">سياسة الخصوصية</a>
+<a class="text-white/70 font-label-caps text-label-caps hover:text-white transition-colors" href="#">الشروط والأحكام</a>
+<a class="text-white/70 font-label-caps text-label-caps hover:text-white transition-colors" href="#">الأسئلة الشائعة</a>
+</nav>
+<p class="text-white/50 font-body-md text-body-md">
+            © 2024 بلاك برومو. جميع الحقوق محفوظة
+        </p>
+</footer>
+<script>
+        // Simple script to handle sticky navbar elevation on scroll
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+
+
+
+
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/bands-page.js"></script>
+</body></html>
