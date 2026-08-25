@@ -49,10 +49,23 @@ def assert_class(html, cls, label):
         FAILURES.append(f"{label}: class string not present in export: {cls!r}")
 
 
+def asset_ver(name):
+    """Content hash so a republished asset is never served from cache.
+
+    GitHub Pages caches assets aggressively; without this a fixed bug keeps
+    reproducing in the browser and looks like a failed fix.
+    """
+    import hashlib
+    f = OUT / "assets" / name
+    if not f.exists():
+        return "0"
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+
+
 def scripts(*names):
-    tags = '\n<script src="assets/config.js"></script>\n<script src="assets/store.js"></script>\n'
-    for n in names:
-        tags += f'<script src="assets/{n}"></script>\n'
+    tags = "\n"
+    for n in ("config.js", "store.js") + names:
+        tags += f'<script src="assets/{n}?v={asset_ver(n)}"></script>\n'
     return tags
 
 

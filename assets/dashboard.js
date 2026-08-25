@@ -51,14 +51,14 @@
    * ================================================================== */
   function loadProducts() {
     return BP.api('bp_products?select=' + encodeURIComponent(
-      BP.PRODUCT_SELECT + ',bp_band_products(band_id)') + '&order=created_at.desc');
+      BP.PRODUCT_SELECT + ',bp_band_products(band_id)') + '&order=created_at.desc,id.asc');
   }
   function loadBands() {
     return BP.api('bp_bands?select=id,title,page,position,product_limit,is_active,' +
-                  'bp_band_products(product_id,position)&order=page.asc,position.asc');
+                  'bp_band_products(product_id,position)&order=page.asc,position.asc,id.asc');
   }
   function loadOrders() {
-    return BP.api('bp_orders?select=*,bp_wilayas(name_ar)&order=created_at.desc');
+    return BP.api('bp_orders?select=*,bp_wilayas(name_ar)&order=created_at.desc,id.asc');
   }
 
   function refresh() {
@@ -502,7 +502,7 @@
     table.appendChild(thead);
     var tbody = document.createElement('tbody');
 
-    BP.api('bp_orders?select=*,bp_wilayas(name_ar)&order=created_at.desc')
+    BP.api('bp_orders?select=*,bp_wilayas(name_ar)&order=created_at.desc,id.asc')
       .then(function (rows) {
         orders = rows || [];
         tbody.innerHTML = '';

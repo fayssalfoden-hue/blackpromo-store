@@ -162,7 +162,7 @@
               'bp_band_products(position,bp_products(' + PRODUCT_SELECT + '))';
     return api('bp_bands?select=' + encodeURIComponent(sel) +
                '&page=eq.' + encodeURIComponent(page) +
-               '&is_active=is.true&order=position.asc');
+               '&is_active=is.true&order=position.asc,id.asc');
   }
 
   function bandProducts(band) {
@@ -251,7 +251,9 @@
     var qs = 'bp_products?select=' + encodeURIComponent(PRODUCT_SELECT) +
              '&is_active=is.true';
     (filters || []).forEach(function (f) { qs += '&' + f; });
-    return api(qs + '&order=created_at.desc');
+    // id tiebreaker: rows created in one statement share created_at,
+    // and without it PostgREST row order is not stable between loads.
+    return api(qs + '&order=created_at.desc,id.asc');
   }
 
   function getProduct(id) {
