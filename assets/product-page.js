@@ -261,42 +261,37 @@
     if (needColor && !colorInput) return setStatus('الرجاء اختيار اللون');
     if (needSize && !sizeInput) return setStatus('الرجاء اختيار المقاس');
 
-    var unit = BP.effectivePrice(product);
+    // No price is sent. bp_place_order reads the unit price from the product
+    // and the delivery fee from the wilaya table, so neither can be tampered
+    // with here, and it returns only the new order number — the order book
+    // itself stays unreadable to customers.
     var body = {
-      product_id: product.id,
-      product_name: product.name,
-      unit_price: unit,
-      color: colorInput ? colorInput.value : null,
-      size: sizeInput ? sizeInput.value : null,
-      qty: 1,
-      customer_name: first.trim(),
-      customer_last: last.trim(),
-      phone: phone.trim(),
-      wilaya_code: current.code,
-      commune: commune.trim(),
-      delivery_type: d.type,
-      delivery_fee: Number(d.fee),
-      total: unit + Number(d.fee)
+      p_product_id: product.id,
+      p_name: first.trim(),
+      p_last: last.trim(),
+      p_phone: phone.trim(),
+      p_wilaya: current.code,
+      p_commune: commune.trim(),
+      p_delivery_type: d.type,
+      p_color: colorInput ? colorInput.value : null,
+      p_size: sizeInput ? sizeInput.value : null,
+      p_qty: 1
     };
 
     var btn = el('bp-submit');
     if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
     setStatus('جاري إرسال الطلب...', true);
 
-    BP.api('bp_orders', {
-      method: 'POST',
-      body: body,
-      headers: { Prefer: 'return=representation' }
-    }).then(function (rows) {
-      var no = rows && rows[0] && rows[0].order_no;
-      setStatus('تم تسجيل طلبك بنجاح' + (no ? ' — رقم الطلب ' + no : '') +
-                '. سيتم الاتصال بك لتأكيد الطلب.', true);
-      if (btn) btn.textContent = 'تم إرسال الطلب';
-    }).catch(function (e) {
-      console.error('[order]', e);
-      setStatus('تعذر إرسال الطلب، الرجاء المحاولة مرة أخرى');
-      if (btn) { btn.disabled = false; btn.style.opacity = ''; }
-    });
+    BP.api('rpc/bp_place_order', { method: 'POST', body: body })
+      .then(function (no) {
+        setStatus('تم تسجيل طلبك بنجاح' + (no ? ' — رقم الطلب ' + no : '') +
+                  '. سيتم الاتصال بك لتأكيد الطلب.', true);
+        if (btn) btn.textContent = 'تم إرسال الطلب';
+      }).catch(function (e) {
+        console.error('[order]', e);
+        setStatus('تعذر إرسال الطلب، الرجاء المحاولة مرة أخرى');
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+      });
   }
 
   /* ------------------------------------------------------------------ *
