@@ -122,7 +122,8 @@
       var img = tr.querySelector('[data-bp="img"]');
       if (img) {
         var src = BP.primaryImage(p);
-        if (src) img.setAttribute('src', src); else img.removeAttribute('src');
+        if (src) { img.setAttribute('src', src); img.style.display = ''; }
+        else { img.removeAttribute('src'); img.style.display = 'none'; }
       }
       tr.querySelector('[data-bp="name"]').textContent = p.name;
       var g = tr.querySelector('[data-bp="gender"]');
@@ -684,7 +685,7 @@
       var thumb = document.createElement('img');
       thumb.className = 'w-8 h-8 object-cover bg-surface-container rounded-DEFAULT';
       var src = BP.primaryImage(p);
-      if (src) thumb.src = src;
+      if (src) thumb.src = src; else thumb.style.visibility = 'hidden';
       row.appendChild(thumb);
       row.appendChild(h('span', 'font-body-md text-[14px]', p.name + ' — ' + fmt(BP.effectivePrice(p))));
       pick.appendChild(row);

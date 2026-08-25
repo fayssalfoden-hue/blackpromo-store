@@ -89,9 +89,19 @@
     var img = q(node, 'img');
     if (img) {
       var src = primaryImage(p);
-      if (src) { img.setAttribute('src', src); }
-      else { img.removeAttribute('src'); }
-      img.setAttribute('alt', p.name || '');
+      if (src) {
+        img.setAttribute('src', src);
+        img.style.display = '';
+        img.setAttribute('alt', p.name || '');
+      } else {
+        // No photo uploaded yet. An <img> with no src renders as a broken
+        // icon plus alt text, which reads as a failure rather than an empty
+        // slot — so hide the element and leave the container's own
+        // background showing.
+        img.removeAttribute('src');
+        img.style.display = 'none';
+        img.setAttribute('alt', '');
+      }
     }
 
     var name = q(node, 'name');

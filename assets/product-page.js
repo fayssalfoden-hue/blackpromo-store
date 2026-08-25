@@ -31,9 +31,15 @@
     var imgs = BP.imagesOf(product);
     var main = el('bp-main-image');
     if (main) {
-      if (imgs.length) main.setAttribute('src', imgs[0]);
-      else main.removeAttribute('src');
-      main.setAttribute('alt', product.name || '');
+      if (imgs.length) {
+        main.setAttribute('src', imgs[0]);
+        main.style.display = '';
+        main.setAttribute('alt', product.name || '');
+      } else {
+        main.removeAttribute('src');
+        main.style.display = 'none';   // empty slot, not a broken image
+        main.setAttribute('alt', '');
+      }
     }
     var host = el('bp-thumbs');
     if (!host) return;
